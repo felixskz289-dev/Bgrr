@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок: 在哪儿？ — Место и предлоги</title>
+<style>
+:root{
+  --bg:#0f1420; --card:#1c2436; --card2:#232e47; --accent:#ff8a5c; --accent2:#6ec6ff;
+  --green:#7ee787; --red:#ff7b72; --text:#e8ecf4; --muted:#9aa5bd;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:"Segoe UI","Noto Sans SC",system-ui,sans-serif; background:linear-gradient(135deg,#0f1420,#1a2338); color:var(--text); min-height:100vh; padding:16px;}
+h1{font-size:1.5rem; text-align:center; margin:10px 0 4px;}
+h1 .zh{color:var(--accent);}
+.sub{text-align:center; color:var(--muted); margin-bottom:14px; font-size:.95rem;}
+.bar{max-width:820px; margin:0 auto 18px; background:#2a3550; border-radius:12px; height:10px; overflow:hidden;}
+.bar>div{height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .4s;}
+.wrap{max-width:820px; margin:0 auto;}
+section{background:var(--card); border-radius:16px; padding:18px 20px; margin-bottom:18px; box-shadow:0 4px 18px rgba(0,0,0,.35);}
+h2{font-size:1.15rem; margin-bottom:10px; color:var(--accent2);}
+h2 .num{display:inline-block;background:var(--accent);color:#111;border-radius:8px;padding:1px 9px;margin-right:8px;font-size:.95rem;}
+table{width:100%; border-collapse:collapse; font-size:.92rem;}
+td,th{padding:7px 8px; border-bottom:1px solid #2c3854;}
+th{color:var(--muted); font-weight:600; text-align:left;}
+.zh-td{font-size:1.3rem; color:var(--accent);}
+.py{color:var(--muted); font-style:italic;}
+.ex{color:var(--green);}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:6px;}
+.loc{background:var(--card2); border-radius:12px; padding:12px; text-align:center; cursor:pointer; transition:transform .15s;}
+.loc:hover{transform:scale(1.04);}
+.loc .big{font-size:1.8rem; color:var(--accent);}
+.loc .p{color:var(--muted); font-size:.85rem;}
+.loc .ru{font-size:.9rem; margin-top:2px;}
+.loc .ex-line{font-size:.8rem; color:var(--green); margin-top:4px; min-height:1.2em;}
+.flash{max-width:420px; margin:0 auto; perspective:900px; cursor:pointer;}
+.flash-inner{position:relative; width:100%; min-height:170px; transition:transform .5s; transform-style:preserve-3d;}
+.flash.flipped .flash-inner{transform:rotateY(180deg);}
+.face{position:absolute; inset:0; backface-visibility:hidden; border-radius:16px; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:16px; text-align:center;}
+.front{background:var(--card2); font-size:2rem;}
+.front .fp{color:var(--muted); font-size:1.1rem; margin-top:6px;}
+.back{background:#2b3a5e; transform:rotateY(180deg);}
+.back .tr{font-size:1.1rem; color:var(--green);}
+.btn{display:block; margin:12px auto 0; background:var(--accent); color:#1a1206; border:none; border-radius:10px; padding:9px 22px; font-size:.95rem; font-weight:700; cursor:pointer;}
+.btn.ghost{background:var(--card2); color:var(--text); font-weight:500;}
+.opts{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+.opt{flex:1 1 45%; background:var(--card2); border:2px solid transparent; border-radius:10px; padding:10px; text-align:center; cursor:pointer; font-size:1rem; transition:border-color .15s, background .15s;}
+.opt:hover{border-color:var(--accent2);}
+.opt.correct{border-color:var(--green); background:#1d3325;}
+.opt.wrong{border-color:var(--red); background:#3a2226;}
+.fb{margin-top:8px; font-size:.9rem; min-height:1.3em;}
+.fb.ok{color:var(--green);} .fb.no{color:var(--red);}
+.qzh{font-size:1.4rem; text-align:center; margin:8px 0; color:var(--accent);}
+.phrase{background:var(--card2); border-radius:12px; padding:12px 14px; margin:8px 0; font-size:1.05rem;}
+.phrase .py{color:var(--muted); font-size:.85rem;}
+.phrase .ru{color:var(--muted); font-size:.9rem;}
+.hl{background:#45311f; border-radius:6px; padding:0 5px; color:var(--accent);}
+input.fill{background:#12192b; border:1.5px solid #33406b; color:var(--text); border-radius:8px; padding:6px 10px; font-size:1rem; width:110px;}
+input.fill:focus{outline:none; border-color:var(--accent2);}
+.build{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;}
+.chip{background:var(--card2); border-radius:10px; padding:8px 14px; cursor:pointer; font-size:1.15rem; border:1.5px solid transparent;}
+.chip:hover{border-color:var(--accent);}
+.chip.used{opacity:.3; pointer-events:none;}
+.slot{min-width:70px; min-height:42px; border:1.5px dashed #44507a; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.15rem; padding:4px 10px; cursor:pointer;}
+.slot.filled{border-style:solid; border-color:var(--accent2); background:#1a2742;}
+.timer{text-align:center; color:var(--muted); font-size:.85rem; margin-bottom:10px;}
+.final{display:none; text-align:center; padding:30px;}
+.final .big{font-size:1.6rem; color:var(--green); margin-bottom:8px;}
+@media(max-width:600px){h1{font-size:1.2rem;} .front{font-size:1.6rem;}}
+</style>
+</head>
+<body>
+<h1>Урок: <span class="zh">在哪儿？</span> — Где? Место и предлог 在</h1>
+<div class="sub">Предлоги места · 在 как глагол и предлог · «между» 在…中间 · ~20 минут</div>
+<div class="timer" id="timer">⏱ 00:00</div>
+<div class="bar"><div id="prog"></div></div>
+<div class="wrap">
+
+<!-- 1. Теория -->
+<section>
+<h2><span class="num">1</span>Грамматика 在 — два главных урока</h2>
+<div class="phrase">📌 <b>在 как ГЛАГОЛ</b> — стоит в конце предложения и показывает, <b>где находится</b> кто-то/что-то:<br>
+<span class="hl">我朋友 在 学校。</span> <span class="py">Wǒ péngyou zài xuéxiào.</span><br>
+<span class="ru">Мой друг в школе. (схема: Подлежащее + 在 + место)</span></div>
+<div class="phrase">📌 <b>在 как ПРЕДЛОГ</b> — идёт перед словом места и показывает, <b>где происходит действие</b>:<br>
+<span class="hl">我在朋友家 喝茶。</span> <span class="py">Wǒ zài péngyou jiā hē chá.</span><br>
+<span class="ru">Я пью чай у друга дома. (схема: Подлежащее + 在 + место + Глагол)</span></div>
+<div class="phrase">📌 Вопрос <b>在哪儿？</b> — «где?» (о месте):<br>
+<span class="hl">我的杯子在哪儿？</span> <span class="py">Wǒ de bēizi zài nǎr?</span> — <span class="ru">Где моя чашка?</span><br>
+<span class="hl">你儿子在哪儿工作？</span> <span class="py">Nǐ érzi zài nǎr gōngzuò?</span> — <span class="ru">Где работает твой сын?</span></div>
+<div class="phrase">📌 «МЕЖДУ» — <b>在 A 和 B 中间</b>:<br>
+<span class="hl">银行在学校和邮局中间。</span> <span class="py">Yínháng zài xuéxiào hé yóujú zhōngjiān.</span><br>
+<span class="ru">Банк находится между школой и почтой.</span></div>
+</section>
+
+<!-- 2. Слова места -->
+<section>
+<h2><span class="num">2</span>Слова места — нажми на карточку 👆</h2>
+<div class="grid" id="locGrid"></div>
+</section>
+
+<!-- 3. Флеш-карточки -->
+<section>
+<h2><span class="num">3</span>Флеш-карточки</h2>
+<div class="flash" id="flash" onclick="flip()">
+  <div class="flash-inner">
+    <div class="face front"><div id="fZh">…</div><div class="fp" id="fPy"></div></div>
+    <div class="face back"><div class="tr" id="fRu"></div></div>
+  </div>
+</div>
+<button class="btn" onclick="nextCard()">Следующая карточка ➜</button>
+</section>
+
+<!-- 4. Викторина -->
+<section>
+<h2><span class="num">4</span>Викторина: выбери правильный перевод</h2>
+<div class="qzh" id="qZh"></div>
+<div class="opts" id="qOpts"></div>
+<div class="fb" id="qFb"></div>
+<button class="btn ghost" onclick="nextQ()" id="qNext" style="display:none">Дальше ➜</button>
+</section>
+
+<!-- 5. Собери предложение -->
+<section>
+<h2><span class="num">5</span>Собери предложение (нажимай на слова)</h2>
+<div class="phrase"><span class="ru">«Мой друг между домом и школой»</span></div>
+<div class="build" id="slots"></div>
+<div class="build" id="chips"></div>
+<div class="fb" id="bFb"></div>
+<button class="btn ghost" onclick="checkBuild()">Проверить</button>
+<button class="btn ghost" onclick="resetBuild()">Сброс</button>
+</section>
+
+<!-- 6. Пропуски -->
+<section>
+<h2><span class="num">6</span>Вставь 在 / 中间 / 哪儿</h2>
+<div class="phrase" id="gapBox"></div>
+<button class="btn ghost" onclick="checkGaps()">Проверить</button>
+<div class="fb" id="gFb"></div>
+</section>
+
+<section class="final" id="finalBox">
+<div class="big">🎉 Урок пройден!</div>
+<div>Ты повторил 在 (глагол и предлог), 在哪儿 и «между» 在…和…中间.<br>Перечитай фразы из блока 1 — и до встречи на следующем уроке! 💪</div>
+</section>
+
+</div>
+<script>
+const locWords=[
+ {zh:"里",py:"lǐ",ru:"внутри",ex:"书在桌子里。"},
+ {zh:"外",py:"wài",ru:"снаружи, вне",ex:"他在房间外。"},
+ {zh:"上",py:"shàng",ru:"на поверхности, сверху",ex:"地图在墙上。"},
+ {zh:"下",py:"xià",ru:"под, внизу",ex:"鞋在桌子下。"},
+ {zh:"前",py:"qián",ru:"перед, впереди",ex:"猫在门前。"},
+ {zh:"后",py:"hòu",ru:"позади, сзади",ex:"桌子后面。"},
+ {zh:"左",py:"zuǒ",ru:"слева",ex:"银行在左边。"},
+ {zh:"右",py:"yòu",ru:"справа",ex:"学校在右边。"},
+ {zh:"中",py:"zhōng",ru:"внутри (больших пространств)",ex:"我们在中国。"},
+ {zh:"旁(边)",py:"páng(biān)",ru:"рядом, около",ex:"银行在学校旁边。"},
+ {zh:"中间",py:"zhōngjiān",ru:"между, посередине",ex:"在A和B中间"},
+ {zh:"哪儿",py:"nǎr",ru:"где? куда?",ex:"你在哪儿？"}
+];
+const grid=document.getElementById("locGrid");
+locWords.forEach(w=>{
+ const d=document.createElement("div"); d.className="loc";
+ d.innerHTML=`<div class="big">${w.zh}</div><div class="p">${w.py}</div><div class="ru">${w.ru}</div><div class="ex-line" style="color:var(--muted)">${w.ex}</div>`;
+ d.onclick=()=>{const e=d.querySelector(".ex-line"); e.style.color = e.style.color==="var(--green)"? "var(--muted)":"var(--green)";};
+ grid.appendChild(d);
+});
+
+const cards=[
+ {zh:"我的朋友在学校。",py:"Wǒ de péngyou zài xuéxiào.",ru:"Мой друг в школе."},
+ {zh:"我妈妈在家。",py:"Wǒ māma zài jiā.",ru:"Моя мама дома."},
+ {zh:"我在朋友家喝茶。",py:"Wǒ zài péngyou jiā hē chá.",ru:"Я пью чай у друга."},
+ {zh:"他们在学校看书。",py:"Tāmen zài xuéxiào kàn shū.",ru:"Они читают в школе."},
+ {zh:"我儿子在哪儿工作？",py:"Wǒ érzi zài nǎr gōngzuò?",ru:"Где работает мой сын?"},
+ {zh:"我的杯子在哪儿？",py:"Wǒ de bēizi zài nǎr?",ru:"Где моя чашка?"},
+ {zh:"小狗在椅子下面。",py:"Xiǎo gǒu zài yǐzi xiàmiàn.",ru:"Собачка под стулом."},
+ {zh:"银行在学校和邮局中间。",py:"Yínháng zài xuéxiào hé yóujú zhōngjiān.",ru:"Банк между школой и почтой."},
+ {zh:"猫在桌子上。",py:"Māo zài zhuōzi shàng.",ru:"Кошка на столе."},
+ {zh:"书在包里。",py:"Shū zài bāo lǐ.",ru:"Книга в сумке."}
+];
+let ci=0;
+function showCard(){document.getElementById("fZh").textContent=cards[ci].zh;
+ document.getElementById("fPy").textContent=cards[ci].py;
+ document.getElementById("fRu").textContent=cards[ci].ru;
+ document.getElementById("flash").classList.remove("flipped"); updateProg();}
+function flip(){document.getElementById("flash").classList.toggle("flipped");}
+function nextCard(){ci=(ci+1)%cards.length; showCard();}
+showCard();
+
+const quiz=[
+ {q:"他在房间外。",o:["Он внутри комнаты.","Он снаружи комнаты.","Он за столом.","Он наверху."],a:1},
+ {q:"地图在墙上。",o:["Карта на стене.","Карта под стеной.","Карта за стеной.","Карта в стене."],a:0},
+ {q:"鞋子在桌子下。",o:["Туфли на столе.","Туфли рядом со столом.","Туфли под столом.","Туфли за столом."],a:2},
+ {q:"你在哪儿？",o:["Куда ты идёшь?","Где ты?","Кто ты?","Что это?"],a:1},
+ {q:"我儿子在哪儿工作？",o:["Где работает мой сын?","Мой сын работает в школе.","Кто работает в школе?","Мой сын где?"],a:0},
+ {q:"银行在学校和邮局中间。",o:["Банк между школой и почтой.","Банк около школы.","Банк внутри почты.","Банк между домом и школой."],a:0},
+ {q:"书在桌子里。",o:["Книга на столе.","Книга под столом.","Книга в столе.","Книга у стола."],a:2},
+ {q:"猫在椅子下面。",o:["Кошка на стуле.","Кошка под стулом.","Кошка за стулом.","Кошка рядом со стулом."],a:1}
+];
+let qi=0;
+function showQ(){
+ document.getElementById("qZh").textContent=quiz[qi].q;
+ document.getElementById("qFb").textContent=""; document.getElementById("qFb").className="fb";
+ document.getElementById("qNext").style.display="none";
+ const box=document.getElementById("qOpts"); box.innerHTML="";
+ quiz[qi].o.forEach((t,i)=>{
+  const b=document.createElement("div"); b.className="opt"; b.textContent=t;
+  b.onclick=()=>{
+   if(i===quiz[qi].a){b.classList.add("correct");
+    document.getElementById("qFb").textContent="✅ Верно!"; document.getElementById("qFb").className="fb ok";
+    document.getElementById("qNext").style.display="block";}
+   else{b.classList.add("wrong");
+    document.getElementById("qFb").textContent="❌ Неверно, попробуй ещё раз."; document.getElementById("qFb").className="fb no";}
+  };
+  box.appendChild(b);
+ });
+}
+function nextQ(){qi++; if(qi>=quiz.length){document.getElementById("qZh").textContent="Викторина пройдена! 🎉";
+ document.getElementById("qOpts").innerHTML=""; document.getElementById("qNext").style.display="none"; updateProg();}
+ else showQ(); updateProg();}
+showQ();
+
+// Собери предложение
+const target=["我","朋友","在","家","和","学校","中间","。"];
+const shuffled=[...target].sort(()=>Math.random()-.5);
+let filled=new Array(8).fill(null);
+const slotsBox=document.getElementById("slots"), chipsBox=document.getElementById("chips");
+target.forEach((_,i)=>{
+ const s=document.createElement("div"); s.className="slot"; s.dataset.i=i;
+ s.onclick=()=>{ if(s.classList.contains("filled")){const ci2=+s.dataset.chip; chipsBox.children[ci2].classList.remove("used"); filled[i]=null; s.textContent=""; s.classList.remove("filled");}};
+ slotsBox.appendChild(s);
+});
+shuffled.forEach((t,i)=>{
+ const c=document.createElement("div"); c.className="chip"; c.textContent=t; c.dataset.i=i;
+ c.onclick=()=>{
+  if(c.classList.contains("used"))return;
+  const free=filled.findIndex(v=>v===null);
+  if(free<0)return;
+  filled[free]=t; c.classList.add("used");
+  const s=slotsBox.children[free]; s.textContent=t; s.classList.add("filled"); s.dataset.chip=i;
+ };
+ chipsBox.appendChild(c);
+});
+function checkBuild(){
+ const ans=filled.filter(v=>v!==null).join("");
+ const fb=document.getElementById("bFb");
+ if(ans===target.join("")){fb.textContent="✅ Отлично! 我朋友在家和学校中间。"; fb.className="fb ok";}
+ else{fb.textContent="❌ Пока не так. Подсказка: 在 + место1 + 和 + место2 + 中间。"; fb.className="fb no";}
+ updateProg();
+}
+function resetBuild(){
+ filled=filled.map(()=>null);
+ [...slotsBox.children].forEach(s=>{s.textContent=""; s.classList.remove("filled");});
+ [...chipsBox.children].forEach(c=>c.classList.remove("used"));
+ document.getElementById("bFb").textContent="";
+}
+
+// Пропуски
+const gaps=[
+ {s:"我的杯子在 ___ ？",ans:"哪儿",py:"Где моя чашка?"},
+ {s:"我 ___ 朋友家喝茶。",ans:"在",py:"Я пью чай у друга."},
+ {s:"银行在学校 ___ 邮局 ___ 。",ans:["和","中间"],py:"Банк между школой и почтой."}
+];
+const gapBox=document.getElementById("gapBox");
+let gapIdx=0;
+function showGap(){
+ const g=gaps[gapIdx];
+ if(Array.isArray(g.ans)){
+  gapBox.innerHTML=g.s.replace("___",`<input class="fill" data-n="0" placeholder="…">`).replace("___",`<input class="fill" data-n="1" placeholder="…">`) + ` <span class="py">${g.py}</span>`;
+ } else {
+  gapBox.innerHTML=g.s.replace("___",`<input class="fill" data-n="0" placeholder="…">`) + ` <span class="py">${g.py}</span>`;
+ }
+ document.getElementById("gFb").textContent="";
+}
+function checkGaps(){
+ const g=gaps[gapIdx]; const inputs=[...gapBox.querySelectorAll("input")];
+ const ans=Array.isArray(g.ans)?g.ans:[g.ans];
+ const ok=inputs.every((inp,i)=>inp.value.trim()===ans[i]);
+ const fb=document.getElementById("gFb");
+ if(ok){fb.textContent="✅ Верно! Дальше ➜"; fb.className="fb ok"; setTimeout(()=>{gapIdx=(gapIdx+1)%gaps.length; showGap();},800);}
+ else{fb.textContent="❌ Неверно. Подсказка: 哪儿 = где, 在 = в/у, 中间 = между, 和 = и."; fb.className="fb no";}
+ updateProg();
+}
+showGap();
+
+function updateProg(){
+ const done=Math.min(100, (ci/cards.length)*40 + (qi/quiz.length)*30 + (gapIdx/gaps.length)*30);
+ document.getElementById("prog").style.width=Math.round(done)+"%";
+ if(done>=100){document.getElementById("finalBox").style.display="block";}
+}
+let sec=0;
+setInterval(()=>{sec++; const m=String(Math.floor(sec/60)).padStart(2,"0"), s=String(sec%60).padStart(2,"0");
+ document.getElementById("timer").textContent="⏱ "+m+":"+s;},1000);
+</script>
+</body>
+</html>
